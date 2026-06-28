@@ -36,13 +36,12 @@ kms_driven = st.number_input(
     step=1000
 )
 
-# Fuel Type
 fuel_type = st.selectbox(
     "Select Fuel Type",
     sorted(df["fuel_type"].unique())
 )
 
-# Prediction
+
 if st.button("Predict Price"):
     input_data = pd.DataFrame(
         [[company, name, year, kms_driven, fuel_type]],
@@ -51,7 +50,7 @@ if st.button("Predict Price"):
 
     prediction = model.predict(input_data)
 
-    st.balloons()
+
 
 st.success(f"🎉 Estimated Car Price: ₹ {int(prediction[0]):,}")
 
